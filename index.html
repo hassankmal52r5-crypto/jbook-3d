@@ -146,6 +146,7 @@ const P3={eng:0,raf:0,renderer:0,playing:false};
 window.p3dStop=function(){
  if(P3.raf){cancelAnimationFrame(P3.raf);P3.raf=0}
  if(P3.renderer){try{P3.renderer.dispose()}catch(e){}P3.renderer=0}
+ const v=document.getElementById('p3view');if(v)v.querySelectorAll('canvas').forEach(c=>c.remove());
  P3.playing=false;const pb=document.getElementById('p3play');if(pb)pb.textContent='▶ لفّ الجانتري';
 };
 async function p3dMount(){
@@ -244,7 +245,7 @@ async function p3dMount(){
   document.getElementById('p3play').textContent=P3.playing?'⏸ وقّف':'▶ لفّ الجانتري'};
 
  P3._dbg={cam:cam,stage:stage,THREE:THREE}; /* test hook */
- function resize(){const w=view.clientWidth,h=view.clientHeight;if(!w||!h)return;renderer.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ function resize(){const w=view.clientWidth,h=view.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
  let frames=0,ft=performance.now();
  function loop(){if(!document.getElementById('p3view')){window.p3dStop();return}
   P3.raf=requestAnimationFrame(loop);resize();
