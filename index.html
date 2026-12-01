@@ -9,9 +9,37 @@
 :root{--grad:linear-gradient(135deg,#7c3aed,#a855f7);--ink:#1e1b4b;--muted:#6b7280;--page:#fffdf7;--edge:#e7d8b8}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:#faf5ff;color:var(--ink);height:100dvh;display:flex;flex-direction:column;overflow:hidden}
-.hdr{background:var(--grad);color:#fff;padding:10px 14px;font-weight:800;font-size:16px;display:flex;justify-content:space-between;align-items:center}
-.hdr small{font-weight:600;font-size:11px;opacity:.85}
+.hdr{background:var(--grad);color:#fff;padding:10px 14px;font-weight:800;font-size:16px;display:flex;align-items:center;gap:10px}
+.hdr small{font-weight:600;font-size:11px;opacity:.85;margin-inline-start:auto}
+.hdr .back{border:0;background:rgba(255,255,255,.18);color:#fff;border-radius:10px;padding:6px 12px;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;display:none}
+body.inbook .hdr .back{display:block}
+/* home */
+#home{flex:1;overflow-y:auto;padding:12px 14px 20px}
+#home h2{font-size:14px;color:var(--muted);margin:4px 2px 10px}
+.subj{background:#fff;border-radius:16px;box-shadow:0 2px 10px rgba(30,27,75,.08);margin-bottom:10px;overflow:hidden}
+.subj>.shead{display:flex;align-items:center;gap:10px;padding:13px 14px;cursor:pointer;user-select:none}
+.subj>.shead .ic{font-size:22px}
+.subj>.shead .tt{flex:1}
+.subj>.shead .tt b{display:block;font-size:15px}
+.subj>.shead .tt span{font-size:11px;color:var(--muted);direction:ltr;display:inline-block}
+.subj>.shead .cnt{font-size:11px;font-weight:800;color:#7c3aed;background:#f3e8ff;border-radius:99px;padding:4px 9px;white-space:nowrap}
+.subj>.shead .chev{color:var(--muted);transition:transform .25s}
+.subj.open>.shead .chev{transform:rotate(180deg)}
+.lecs{display:none;border-top:1px dashed var(--edge)}
+.subj.open .lecs{display:block}
+.lec{display:flex;align-items:center;gap:9px;padding:11px 14px;border-top:1px solid #f3f0fa;cursor:pointer}
+.lec:first-child{border-top:0}
+.lec .mic{font-size:17px;width:24px;text-align:center}
+.lec .lt{flex:1}
+.lec .lt b{display:block;font-size:13px;direction:ltr;text-align:left;font-weight:700}
+.lec .lt span{font-size:11px;color:var(--muted)}
+.lec.avail:active{background:#f5f3ff}
+.lec .soon{font-size:10px;font-weight:800;color:#9ca3af;background:#f3f4f6;border-radius:99px;padding:3px 8px;white-space:nowrap}
+.lec.na{opacity:.55;cursor:default}
 /* book */
+#bookWrap{flex:1;display:none;flex-direction:column;min-height:0}
+body.inbook #bookWrap{display:flex}
+body.inbook #home{display:none}
 #book{flex:1;position:relative;min-height:0;perspective:1400px;margin:10px 12px 6px}
 .page{position:absolute;inset:0;background:var(--page);border-radius:14px;box-shadow:0 8px 30px rgba(30,27,75,.18),inset 0 0 0 1px var(--edge);overflow:hidden;backface-visibility:hidden;transition:transform .55s ease,opacity .55s ease;display:flex;flex-direction:column}
 .page:before{content:"";position:absolute;top:0;bottom:0;width:14px;background:linear-gradient(90deg,rgba(120,90,20,.12),transparent);pointer-events:none}
@@ -20,10 +48,19 @@ body{font-family:-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:#fa
 #page3d{transform:rotateY(180deg)}
 #book.f3d #pageExp{transform:rotateY(-180deg);opacity:0}
 #book.f3d #page3d{transform:rotateY(0)}
+/* landscape spread: true two-page book */
+#book.spread{display:flex;flex-direction:row;direction:ltr;perspective:none}
+#book.spread .page{position:relative;inset:auto;flex:1;transform:none!important;opacity:1!important;backface-visibility:visible;transition:none}
+#book.spread #pageExp{border-radius:14px 0 0 14px}
+#book.spread #page3d{border-radius:0 14px 14px 0}
+#book.spread:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:16px;transform:translateX(-8px);background:linear-gradient(90deg,transparent,rgba(80,60,20,.18) 45%,rgba(80,60,20,.28) 50%,rgba(80,60,20,.18) 55%,transparent);pointer-events:none;z-index:5}
+body.spread .pnav{display:none}
 /* explanation page */
 .expScroll{flex:1;overflow-y:auto;padding:16px 16px 10px;direction:ltr;text-align:left}
 .expScroll h1{font-size:19px;color:#4c1d95;margin:2px 0 2px}
 .expScroll .ar-t{direction:rtl;text-align:right;color:var(--muted);font-size:14px;font-weight:800;margin-bottom:10px}
+.secT{font-size:14px;color:#6d28d9;font-weight:800;margin:14px 0 6px;border-inline-start:4px solid #c4b5fd;padding-inline-start:8px}
+.secT .sa{direction:rtl;text-align:right;font-size:12px;color:var(--muted);font-weight:700}
 .blk{margin-bottom:12px}
 .blk .en{font-size:14px;line-height:1.65}
 .blk .ar{direction:rtl;text-align:right;font-size:13px;line-height:1.7;color:#374151;background:#f5f3ff;border-radius:10px;padding:7px 9px;margin-top:5px}
@@ -33,16 +70,23 @@ body{font-family:-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:#fa
 .termDef.on{display:block}
 .src{direction:rtl;text-align:right;font-size:10.5px;color:var(--muted);margin-top:12px;border-top:1px dashed var(--edge);padding-top:8px}
 /* 3d page */
-#p3view{flex:1;position:relative;min-height:0;background:#f5f0ff;touch-action:none}
+#p3view{flex:1;position:relative;min-height:0;background:linear-gradient(#f8f5ff,#efe9fc);touch-action:none}
 #p3view canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
 #p3fps{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.45);color:#fff;font-size:10px;padding:2px 6px;border-radius:8px;direction:ltr;z-index:2}
-#p3tag{position:absolute;top:36px;left:50%;transform:translateX(-50%);background:#1e1b4b;color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:99px;z-index:3;display:none;white-space:nowrap}
+#p3tag{position:absolute;top:36px;left:50%;transform:translateX(-50%);background:#1e1b4b;color:#fff;font-size:12px;font-weight:800;padding:5px 12px;border-radius:99px;z-index:3;display:none;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
 #p3load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#6b21a8;font-weight:800;font-size:13px;z-index:1}
-.p3bar{padding:8px 12px 4px;display:flex;gap:8px;align-items:center}
+.p3bar{padding:8px 12px 4px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 .p3bar .play{flex-shrink:0;border:0;background:var(--grad);color:#fff;border-radius:10px;padding:9px 14px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
-.p3bar .srow{flex:1;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--muted)}
-.p3bar input{flex:1;accent-color:#7c3aed}
+.p3bar .srow{flex:1;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--muted);min-width:120px}
+.p3bar input[type=range]{flex:1;accent-color:#7c3aed}
+.p3chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 4px}
+.p3chips button{border:1.5px solid #e9d5ff;background:#fff;color:#6d28d9;border-radius:99px;padding:6px 11px;font-size:12px;font-weight:800;cursor:pointer;font-family:inherit}
+.p3chips button.on{background:var(--grad);color:#fff;border-color:transparent}
 .p3hint{font-size:10.5px;color:var(--muted);text-align:center;padding:2px 8px 6px}
+/* bottom nav */
+.pnav{display:flex;gap:8px;padding:8px 12px 12px}
+.pnav button{flex:1;border:0;border-radius:14px;padding:12px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;background:#fff;color:var(--muted);box-shadow:0 2px 8px rgba(30,27,75,.08)}
+.pnav button.on{background:var(--grad);color:#fff}
 /* tour */
 #tourBk{position:fixed;inset:0;background:rgba(30,27,75,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center;padding:18px}
 #tourBk.hide{display:none}
@@ -55,73 +99,102 @@ body{font-family:-apple-system,'Segoe UI',Tahoma,Arial,sans-serif;background:#fa
 #tourCard .t-next{background:var(--grad);color:#fff}
 #tourCard .t-skip{background:#f3f4f6;color:var(--muted)}
 #tourCard .t-dots{font-size:10px;color:var(--muted);margin-bottom:8px}
-/* landscape spread: true two-page book */
-#book.spread{display:flex;flex-direction:row;direction:ltr;perspective:none}
-#book.spread .page{position:relative;inset:auto;flex:1;transform:none!important;opacity:1!important;backface-visibility:visible;transition:none}
-#book.spread #pageExp{border-radius:14px 0 0 14px}
-#book.spread #page3d{border-radius:0 14px 14px 0}
-#book.spread:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:16px;transform:translateX(-8px);background:linear-gradient(90deg,transparent,rgba(80,60,20,.18) 45%,rgba(80,60,20,.28) 50%,rgba(80,60,20,.18) 55%,transparent);pointer-events:none;z-index:5}
-body.spread .pnav{display:none}
-/* bottom nav */
-.pnav{display:flex;gap:8px;padding:8px 12px 12px}
-.pnav button{flex:1;border:0;border-radius:14px;padding:12px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit;background:#fff;color:var(--muted);box-shadow:0 2px 8px rgba(30,27,75,.08)}
-.pnav button.on{background:var(--grad);color:#fff}
 </style>
 </head>
 <body>
-<div class="hdr"><span>كتاب جينو المجسم 📖</span><small>CT · المحاضرة 1 · نموذج أولي</small></div>
+<div class="hdr"><button class="back" onclick="goHome()">→ رجوع</button><span id="hdrT">كتاب جينو المجسم 📖</span><small id="hdrS"></small></div>
+<div id="home"></div>
+<div id="bookWrap">
 <div id="book">
   <div class="page" id="pageExp">
     <div class="expScroll">
-      <h1>How the CT image is formed</h1>
-      <div class="ar-t">إزاي صورة الـ CT بتتكون</div>
+      <h1 id="exTitle"></h1>
+      <div class="ar-t" id="exTitleAr"></div>
       <div id="blocks"></div>
       <div class="terms" id="terms"></div>
       <div class="termDef" id="termDef"></div>
-      <div class="src">النص من سلايدات محاضرة Basic CT Radiography · Lecture 1 ✓ · المجسم في الصفحة التانية توضيحي مبسّط (مش بمقياس حقيقي).</div>
+      <div class="src" id="exSrc"></div>
     </div>
   </div>
   <div class="page" id="page3d">
     <div id="p3view"><span id="p3fps"></span><span id="p3tag"></span><div id="p3load">بيحمّل محرك الـ3D…</div></div>
-    <div class="p3bar">
-      <button class="play" id="p3play">▶ لفّ الجانتري</button>
-      <div class="srow"><span>الترابيزة</span><input id="p3tbl" type="range" min="0" max="100" step="1" value="15"></div>
-    </div>
-    <div class="p3hint">لف بصباع يمين وشمال · قرّب بإصبعين · دوس على أي جزء يقولك اسمه · السلايدر بيدخّل ويطلّع الترابيزة</div>
+    <div class="p3bar" id="p3bar"></div>
+    <div class="p3chips" id="p3chips"></div>
+    <div class="p3hint">لف بصباع يمين وشمال · قرّب بإصبعين · دوس على أي جزء يقولك اسمه · مجسم توضيحي مبسّط</div>
   </div>
 </div>
 <div class="pnav">
   <button id="btnExp" class="on" onclick="flipTo('exp')">📖 صفحة الشرح</button>
   <button id="btn3d" onclick="flipTo('3d')">🧲 صفحة المجسم</button>
 </div>
+</div>
 <div id="tourBk" class="hide"><div id="tourCard" onclick="event.stopPropagation()">
  <div class="t-ic" id="tIc"></div><h3 id="tH"></h3><p id="tP"></p>
  <div class="t-dots" id="tD"></div>
  <div class="t-btns"><button class="t-skip" onclick="tourEnd()">تخطّي</button><button class="t-next" id="tNext" onclick="tourStep()">التالي</button></div>
 </div></div>
+<script src="content.js"></script>
 <script>
-/* ---------- content: verbatim from lecture slides (ct1 / ct5) ---------- */
-const BLOCKS=[
- {en:"<p>A CT image is the result of <b>breaking apart a three-dimensional structure</b> and mathematically putting it back together again, displayed as a two-dimensional image on a screen.</p>",
-  ar:"<p>صورة الـ CT ناتج <b>تفكيك تركيب ثلاثي الأبعاد</b> وإعادة تركيبه رياضياً تاني، وبتتعرض كصورة ثنائية الأبعاد على الشاشة.</p>"},
- {en:"<p><b>The primary goal of any CT system</b> is to accurately reproduce the internal structures of the body as two-dimensional cross-sectional images. CT achieves this through its superior ability to <b>overcome superimposition</b> and to demonstrate <b>slight differences in tissue contrast</b>.</p>",
-  ar:"<p><b>الهدف الأساسي لأي نظام CT</b> هو إعادة إنتاج التراكيب الداخلية للجسم بدقة على شكل صور مقطعية ثنائية الأبعاد. والـ CT بيحقق دا بقدرته الفائقة على <b>التغلب على التراكب</b> وإظهار <b>الفروق الصغيرة في تباين الأنسجة</b>.</p>"},
- {en:"<p>Two factors play important roles in CT image formation: <b>collecting many projections</b> of the object, and <b>heavy filtration of the x-ray beam</b>.</p>",
-  ar:"<p>عاملان ليهم دور مهم في تكوين صورة الـ CT: <b>تجميع إسقاطات كتيرة</b> للجسم، و<b>الفلترة القوية لحزمة الأشعة</b>.</p>"},
- {en:"<p><b>Gantry parts to know:</b> x-ray source, x-ray fan beam, detector array, and the data acquisition system (DAS).</p>",
-  ar:"<p><b>أجزاء الـ جانتري المطلوبة:</b> مصدر الأشعة، الحزمة المروحية (فان بيم)، مجموعة الكواشف، ونظام تجميع البيانات (DAS). دوس على كل جزء في المجسم يعرّفك بنفسه.</p>"}
-];
-const TERMS=[
- ["projection","One set of transmission measurements through the object from one direction.","مجموعة قياسات نفاذ عبر الجسم من اتجاه واحد."],
- ["DAS","Data acquisition system: collects and digitizes the detector signals.","نظام تجميع البيانات: بيجمع ويرقمن إشارات الكواشف."],
- ["fan beam","The fan-shaped x-ray beam that covers the slice width.","حزمة الأشعة على شكل مروحة بتغطي سماكة الشريحة."]
-];
-document.getElementById('blocks').innerHTML=BLOCKS.map(b=>'<div class="blk"><div class="en">'+b.en+'</div><div class="ar">'+b.ar+'</div></div>').join('');
-const tEl=document.getElementById('terms'),dEl=document.getElementById('termDef');
-TERMS.forEach(t=>{const b=document.createElement('button');b.textContent=t[0];
- b.onclick=()=>{dEl.innerHTML='<b>'+t[0]+'</b>: '+t[1]+'<br>'+t[2];dEl.classList.toggle('on')};tEl.appendChild(b)});
+/* ================= home ================= */
+let CUR=null; /* current lecture */
+(function renderHome(){
+ const h=document.getElementById('home');
+ h.innerHTML='<h2>اختار المادة، وبعدين المحاضرة — المحاضرات اللي ليها مجسم عليها علامة 🧲</h2>';
+ CONTENT.subjects.forEach((s,si)=>{
+  const avail=s.lectures.filter(l=>l.available).length;
+  const d=document.createElement('div');d.className='subj'+(si===0?' open':'');
+  let rows='';
+  s.lectures.forEach(l=>{
+   const title=(l.lec||'').replace(/^Lecture /,'محاضرة ');
+   if(l.available)rows+='<div class="lec avail" data-s="'+s.id+'" data-l="'+l.id+'"><span class="mic">🧲</span><span class="lt"><b>'+l.lec+'</b><span>'+title+'</span></span></div>';
+   else rows+='<div class="lec na"><span class="mic">📄</span><span class="lt"><b>'+l.lec+'</b><span>'+title+'</span></span><span class="soon">قريبًا</span></div>';
+  });
+  d.innerHTML='<div class="shead"><span class="ic">'+s.icon+'</span><span class="tt"><b>'+s.name_ar+'</b><span>'+s.name_en+'</span></span><span class="cnt">'+avail+' مجسم</span><span class="chev">▾</span></div><div class="lecs">'+rows+'</div>';
+  d.querySelector('.shead').onclick=()=>d.classList.toggle('open');
+  h.appendChild(d);
+ });
+ h.addEventListener('click',e=>{
+  const r=e.target.closest('.lec.avail');if(!r)return;
+  openLecture(r.dataset.s,r.dataset.l);
+ });
+})();
+function findLec(sid,lid){const s=CONTENT.subjects.find(x=>x.id===sid);return s?s.lectures.find(x=>x.id===lid):null}
+window.openLecture=function(sid,lid){
+ const s=CONTENT.subjects.find(x=>x.id===sid);const l=findLec(sid,lid);if(!l||!l.available)return;
+ CUR=l;
+ document.body.classList.add('inbook');
+ document.getElementById('hdrT').textContent=s.icon+' '+s.name_ar;
+ document.getElementById('hdrS').textContent=l.lec.split('-')[0].trim();
+ /* explanation page */
+ document.getElementById('exTitle').textContent=l.lec;
+ document.getElementById('exTitleAr').textContent=s.name_ar+' · '+(l.sections[0]?l.sections[0].title_ar||'':'');
+ let bh='',terms=[];
+ l.sections.forEach(sec=>{
+  bh+='<div class="secT">'+(sec.title_en||'')+'<div class="sa">'+(sec.title_ar||'')+'</div></div>';
+  (sec.blocks||[]).forEach(b=>{bh+='<div class="blk"><div class="en">'+b.en+'</div>'+(b.ar?'<div class="ar">'+b.ar+'</div>':'')+'</div>'});
+  (sec.terms||[]).forEach(t=>terms.push(t));
+ });
+ document.getElementById('blocks').innerHTML=bh;
+ const tEl=document.getElementById('terms'),dEl=document.getElementById('termDef');
+ tEl.innerHTML='';dEl.classList.remove('on');
+ terms.forEach(t=>{const b=document.createElement('button');b.textContent=t[0];
+  b.onclick=()=>{dEl.innerHTML='<b>'+t[0]+'</b>: '+t[1]+'<br>'+t[2];dEl.classList.toggle('on')};tEl.appendChild(b)});
+ document.getElementById('exSrc').textContent='النص من سلايدات '+l.lec+' ✓ · المجسم في الصفحة التانية توضيحي مبسّط (مش بمقياس حقيقي).';
+ document.querySelector('.expScroll').scrollTop=0;
+ /* reset flip */
+ flipped=false;document.getElementById('book').classList.remove('f3d');
+ document.getElementById('btnExp').classList.add('on');document.getElementById('btn3d').classList.remove('on');
+ window.p3dStop();
+ if(spreadMode)p3dMount();
+};
+window.goHome=function(){
+ document.body.classList.remove('inbook');
+ document.getElementById('hdrT').textContent='كتاب جينو المجسم 📖';
+ document.getElementById('hdrS').textContent='';
+ window.p3dStop();CUR=null;
+};
 
-/* ---------- page flip ---------- */
+/* ---------- page flip + layout ---------- */
 let flipped=false,spreadMode=null;
 window.flipTo=function(w){
  if(spreadMode)return;
@@ -136,87 +209,83 @@ function updateLayout(){
  if(sp===spreadMode)return; spreadMode=sp;
  document.getElementById('book').classList.toggle('spread',sp);
  document.body.classList.toggle('spread',sp);
+ if(!CUR)return;
  if(sp||flipped)p3dMount(); else p3dStop();
 }
 addEventListener('resize',updateLayout);
 addEventListener('orientationchange',updateLayout);
 
-/* ---------- 3D gantry (three.js lazy-loaded on first flip) ---------- */
-const P3={eng:0,raf:0,renderer:0,playing:false};
+/* ================= 3D engine shell ================= */
+const P3={eng:0,raf:0,renderer:0,playing:false,model:0,state:{},qtier:0,modelKey:''};
+const QT=[{n:'عالية',pr:Math.min(devicePixelRatio||1,2),sh:true},{n:'وسط',pr:1.5,sh:false},{n:'خفيفة',pr:1,sh:false}];
 window.p3dStop=function(){
  if(P3.raf){cancelAnimationFrame(P3.raf);P3.raf=0}
  if(P3.renderer){try{P3.renderer.dispose()}catch(e){}P3.renderer=0}
  const v=document.getElementById('p3view');if(v)v.querySelectorAll('canvas').forEach(c=>c.remove());
- P3.playing=false;const pb=document.getElementById('p3play');if(pb)pb.textContent='▶ لفّ الجانتري';
+ P3.playing=false;P3.model=0;
 };
 async function p3dMount(){
  window.p3dStop();
- if(!document.getElementById('p3view'))return;
+ const view=document.getElementById('p3view');
+ if(!view||!CUR)return;
  if(!P3.eng){try{P3.eng=await import('./three.module.min.js')}catch(e){const l=document.getElementById('p3load');if(l)l.textContent='محرك الـ3D مااتحمّلش — حدّث الصفحة وأنت أونلاين';return}}
- const view=document.getElementById('p3view');if(!view)return;
+ if(!CUR)return;
  const THREE=P3.eng;
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
- renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
+ renderer.shadowMap.enabled=QT[P3.qtier].sh;
+ renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+ renderer.setPixelRatio(QT[P3.qtier].pr);
  view.appendChild(renderer.domElement);P3.renderer=renderer;
  const loadEl=document.getElementById('p3load');if(loadEl)loadEl.style.display='none';
  const scene=new THREE.Scene();scene.background=new THREE.Color(0xf5f0ff);
- const cam=new THREE.PerspectiveCamera(42,1,1,2000);
- scene.add(new THREE.HemisphereLight(0xffffff,0xc4b5fd,1.15));
- const dl=new THREE.DirectionalLight(0xffffff,1.3);dl.position.set(60,120,80);scene.add(dl);
- const stage=new THREE.Group();scene.add(stage);   // turntable: drag rotates only this around Y
-
- /* gantry housing (static): shell ring + front rim, bore axis = X */
- const housingM=new THREE.MeshLambertMaterial({color:0x64748b,side:THREE.DoubleSide});
- const shell=new THREE.Mesh(new THREE.CylinderGeometry(48,48,26,40,1,true),housingM);
- shell.rotation.z=Math.PI/2;stage.add(shell);
- const rim=new THREE.Mesh(new THREE.TorusGeometry(48,5,12,40),new THREE.MeshLambertMaterial({color:0x475569}));
- rim.rotation.y=Math.PI/2;rim.position.x=13;stage.add(rim);
- const rim2=rim.clone();rim2.position.x=-13;stage.add(rim2);
- /* DAS box on the housing */
- const das=new THREE.Mesh(new THREE.BoxGeometry(10,12,8),new THREE.MeshLambertMaterial({color:0x0ea5e9}));
- das.name='das';das.position.set(16,44,0);stage.add(das);
-
- /* rotating gantry: source + fan beam + detector arc (rotates around X) */
- const gantry=new THREE.Group();stage.add(gantry);
- const tube=new THREE.Mesh(new THREE.BoxGeometry(10,14,10),new THREE.MeshLambertMaterial({color:0x334155}));
- tube.name='src';tube.position.set(0,36,0);gantry.add(tube);
- const coll=new THREE.Mesh(new THREE.CylinderGeometry(2.2,2.8,4,10),new THREE.MeshLambertMaterial({color:0x94a3b8}));
- coll.position.set(0,27.5,0);gantry.add(coll);
- /* fan beam: flattened cone from source to detector arc */
- const beam=new THREE.Mesh(new THREE.CylinderGeometry(1.2,30,58,4,1,true),
-  new THREE.MeshBasicMaterial({color:0xf59e0b,transparent:true,opacity:0.16,side:THREE.DoubleSide,depthWrite:false}));
- beam.name='beam';beam.rotation.y=Math.PI/4;beam.scale.z=0.12;beam.position.set(0,-1,0);gantry.add(beam);
- /* detector array: arc of small boxes opposite the source */
- const detM=new THREE.MeshLambertMaterial({color:0x22c55e});
- for(let a=-42;a<=42;a+=7){
-  const r=a*Math.PI/180;
-  const d=new THREE.Mesh(new THREE.BoxGeometry(6,3,5),detM);
-  d.name='det';d.position.set(0,-36*Math.cos(r),36*Math.sin(r));d.rotation.x=-r;
-  gantry.add(d);
+ const cam=new THREE.PerspectiveCamera(42,1,1,3000);
+ const hemi=new THREE.HemisphereLight(0xffffff,0xcfc2f5,0.95);scene.add(hemi);
+ const key=new THREE.DirectionalLight(0xffffff,1.9);key.position.set(70,130,90);
+ key.castShadow=QT[P3.qtier].sh;
+ key.shadow.mapSize.set(1024,1024);
+ key.shadow.camera.left=-120;key.shadow.camera.right=120;key.shadow.camera.top=120;key.shadow.camera.bottom=-120;
+ key.shadow.camera.far=500;key.shadow.bias=-0.0006;scene.add(key);
+ const fill=new THREE.DirectionalLight(0xbfd4ff,0.55);fill.position.set(-80,40,-70);scene.add(fill);
+ const stage=new THREE.Group();scene.add(stage);
+ const ground=new THREE.Mesh(new THREE.CircleGeometry(260,48),new THREE.ShadowMaterial({opacity:0.16}));
+ ground.rotation.x=-Math.PI/2;ground.receiveShadow=QT[P3.qtier].sh;ground.visible=QT[P3.qtier].sh;
+ /* model */
+ P3.state={};
+ const spec=MODELS[CUR.model](THREE,stage,P3.state);
+ P3.model=spec;P3.modelKey=CUR.model;
+ ground.position.y=spec.floorY!=null?spec.floorY:-40;stage.add(ground);
+ /* controls */
+ const bar=document.getElementById('p3bar'),chips=document.getElementById('p3chips');
+ bar.innerHTML='';chips.innerHTML='';
+ if(spec.playLabel){
+  const pb=document.createElement('button');pb.className='play';pb.id='p3play';pb.textContent='▶ '+spec.playLabel;
+  pb.onclick=()=>{P3.playing=!P3.playing;pb.textContent=P3.playing?'⏸ وقّف':'▶ '+spec.playLabel};
+  bar.appendChild(pb);
  }
- /* table + patient (static w.r.t. gantry, slides along X) */
- const tblG=new THREE.Group();stage.add(tblG);
- const ttop=new THREE.Mesh(new THREE.BoxGeometry(120,3,20),new THREE.MeshLambertMaterial({color:0xcbd5e1}));
- ttop.name='tbl';ttop.position.y=-12;tblG.add(ttop);
- const tleg=new THREE.Mesh(new THREE.BoxGeometry(8,22,14),new THREE.MeshLambertMaterial({color:0x94a3b8}));
- tleg.position.set(-42,-24,0);tblG.add(tleg);
- const pat=new THREE.Group();
- const body=new THREE.Mesh(new THREE.CapsuleGeometry(7,60,6,12),new THREE.MeshLambertMaterial({color:0xf3ead8}));
- body.name='pat';body.rotation.z=Math.PI/2;pat.add(body);
- const head=new THREE.Mesh(new THREE.SphereGeometry(6,12,10),new THREE.MeshLambertMaterial({color:0xf3ead8}));
- head.position.x=42;pat.add(head);
- pat.position.y=-3.5;tblG.add(pat);
- const grid=new THREE.GridHelper(240,24,0xd8b4fe,0xe9e0f8);grid.position.y=-36;stage.add(grid);
-
+ (spec.sliders||[]).forEach(sl=>{
+  const row=document.createElement('div');row.className='srow';
+  row.innerHTML='<span>'+sl.label+'</span>';
+  const inp=document.createElement('input');inp.type='range';inp.min=0;inp.max=100;inp.value=sl.value!=null?sl.value:50;
+  P3.state[sl.k]=+inp.value;inp.oninput=()=>{P3.state[sl.k]=+inp.value};
+  row.appendChild(inp);bar.appendChild(row);
+ });
+ (spec.choices||[]).forEach(ch=>{
+  P3.state[ch.k]=ch.options[0].v;
+  ch.options.forEach(op=>{
+   const b=document.createElement('button');b.textContent=op.t;
+   if(op.v===ch.options[0].v)b.classList.add('on');
+   b.onclick=()=>{P3.state[ch.k]=op.v;[...chips.children].forEach(x=>{if(x.dataset.k===ch.k)x.classList.toggle('on',x.dataset.v===String(op.v))})};
+   b.dataset.k=ch.k;b.dataset.v=op.v;chips.appendChild(b);
+  });
+ });
  /* tap-to-name */
- const NAMES={src:'X-ray source · مصدر الأشعة',det:'Detector array · مجموعة الكواشف',beam:'Fan beam · الحزمة المروحية',das:'DAS · نظام تجميع البيانات',tbl:'Patient table · ترابيزة المريض',pat:'مريض (مجسم توضيحي)'};
+ const NAMES=spec.parts||{};
  const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();
  function tag(name){const t=document.getElementById('p3tag');if(!t)return;
   t.textContent=NAMES[name]||'';t.style.display=NAMES[name]?'block':'none';
   clearTimeout(tag._t);tag._t=setTimeout(()=>{const x=document.getElementById('p3tag');if(x)x.style.display='none'},2500)}
-
- /* interaction: drag = turntable Y only, pinch/wheel = zoom, tap = name part */
- let rotY=-0.5,dist=235,ptrs=new Map(),pinch0=0,dist0=0,downAt=null;
+ let rotY=spec.rotY!=null?spec.rotY:-0.5,dist=spec.dist||190,ptrs=new Map(),pinch0=0,dist0=0,downAt=null;
+ stage.rotation.y=rotY;
  const el=renderer.domElement;
  el.addEventListener('pointerdown',e=>{ptrs.set(e.pointerId,[e.clientX,e.clientY]);downAt=[e.clientX,e.clientY];
   try{el.setPointerCapture(e.pointerId)}catch(_){}
@@ -225,7 +294,7 @@ async function p3dMount(){
   if(ptrs.size===1){rotY+=(e.clientX-o[0])*0.008;stage.rotation.y=rotY}
   ptrs.set(e.pointerId,[e.clientX,e.clientY]);
   if(ptrs.size===2){const p=[...ptrs.values()];const d=Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]);
-   dist=Math.min(430,Math.max(90,dist0*pinch0/Math.max(d,1)))}});
+   dist=Math.min(spec.distMax||430,Math.max(spec.distMin||70,dist0*pinch0/Math.max(d,1)))}});
  el.addEventListener('pointerup',e=>{ptrs.delete(e.pointerId);
   if(downAt&&Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])<6){
    const r=el.getBoundingClientRect();
@@ -236,50 +305,516 @@ async function p3dMount(){
   }
   downAt=null});
  el.addEventListener('pointercancel',e=>{ptrs.delete(e.pointerId);downAt=null});
- el.addEventListener('wheel',e=>{e.preventDefault();dist=Math.min(430,Math.max(90,dist+e.deltaY*0.25))},{passive:false});
-
- const tblSlider=document.getElementById('p3tbl');
- function applyTbl(){tblG.position.x=55-(+tblSlider.value)*1.1}
- tblSlider.oninput=applyTbl;applyTbl();
- document.getElementById('p3play').onclick=()=>{P3.playing=!P3.playing;
-  document.getElementById('p3play').textContent=P3.playing?'⏸ وقّف':'▶ لفّ الجانتري'};
-
- P3._dbg={cam:cam,stage:stage,THREE:THREE}; /* test hook */
+ el.addEventListener('wheel',e=>{e.preventDefault();dist=Math.min(spec.distMax||430,Math.max(spec.distMin||70,dist+e.deltaY*0.25))},{passive:false});
  function resize(){const w=view.clientWidth,h=view.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
- let frames=0,ft=performance.now();
- function loop(){if(!document.getElementById('p3view')){window.p3dStop();return}
+ let frames=0,ft=performance.now(),lowStreak=0;
+ const t0=performance.now();
+ function loop(){
+  if(!P3.model){window.p3dStop();return}
   P3.raf=requestAnimationFrame(loop);resize();
-  if(P3.playing)gantry.rotation.x+=0.012;
-  cam.position.set(Math.sin(0.45)*dist,dist*0.28,Math.cos(0.45)*dist);cam.lookAt(0,2,0);
+  const t=(performance.now()-t0)/1000;
+  if(P3.model.tick)P3.model.tick(t,P3.playing,P3.state);
+  const ty=spec.lookY!=null?spec.lookY:2;
+  cam.position.set(Math.sin(0.45)*dist,ty+dist*(spec.camH!=null?spec.camH:0.28),Math.cos(0.45)*dist);cam.lookAt(0,ty,0);
   renderer.render(scene,cam);
-  frames++;const t=performance.now();if(t-ft>1000){const f=document.getElementById('p3fps');if(f)f.textContent=frames+' fps · '+renderer.info.render.triangles+' tri';frames=0;ft=t}}
+  frames++;const now=performance.now();
+  if(now-ft>1500){const f=Math.round(frames*1000/(now-ft));frames=0;ft=now;
+   const fc=document.getElementById('p3fps');if(fc)fc.textContent=f+' fps · '+QT[P3.qtier].n;
+   if(f<26&&P3.qtier<2){lowStreak++;if(lowStreak>=2){P3.qtier++;lowStreak=0;
+    renderer.setPixelRatio(QT[P3.qtier].pr);key.castShadow=QT[P3.qtier].sh;ground.visible=QT[P3.qtier].sh;}}
+   else lowStreak=0;}
+ }
  P3.raf=requestAnimationFrame(loop);
 }
 
-/* ---------- first-run tour ---------- */
+/* ================= models ================= */
+const MODELS={};
+function H(THREE){
+ return {
+  M:(c,r,m,e)=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:r!=null?r:0.55,metalness:m!=null?m:0.1},e||{})),
+  mk:(g,mt,nm)=>{const o=new THREE.Mesh(g,mt);if(nm)o.name=nm;o.castShadow=true;return o},
+  box:(w,h,d,mt,nm)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mt);if(nm)o.name=nm;o.castShadow=true;return o},
+  cyl:(rt,rb,h,mt,nm,seg,open)=>{const o=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg||40,1,!!open),mt);if(nm)o.name=nm;o.castShadow=true;return o},
+  sph:(r,mt,nm,ws,hs)=>{const o=new THREE.Mesh(new THREE.SphereGeometry(r,ws||24,hs||18),mt);if(nm)o.name=nm;o.castShadow=true;return o},
+  tor:(r,t,mt,nm,ts,rs)=>{const o=new THREE.Mesh(new THREE.TorusGeometry(r,t,ts||14,rs||48),mt);if(nm)o.name=nm;o.castShadow=true;return o}
+ };
+}
+function patientTable(H,x){
+ const g=new H.THREE.Group();const h=H;
+ const top=h.box(120,3,22,h.M(0xd7dee9,0.4,0.3),'tbl');top.position.y=-12;g.add(top);
+ const leg=h.box(8,22,14,h.M(0x9aa7b8,0.6,0.4));leg.position.set(-42,-24,0);g.add(leg);
+ const pat=new H.THREE.Group();
+ const body=h.mk(new H.THREE.CapsuleGeometry(7,60,6,16),h.M(0xf3ead8,0.8,0),'pat');body.rotation.z=Math.PI/2;pat.add(body);
+ const head=h.sph(6,h.M(0xf3ead8,0.8,0),'pat');head.position.x=42;pat.add(head);
+ pat.position.y=-3.5;g.add(pat);
+ return g;
+}
+function gantryRing(H,opts){
+ const h=H,g=new H.THREE.Group();
+ const shell=h.cyl(48,48,26,h.M(0x5b6b84,0.35,0.6,{side:H.THREE.DoubleSide}),'',44,true);
+ shell.rotation.z=Math.PI/2;g.add(shell);
+ const rim=h.tor(48,4.5,h.M(0x3f4c63,0.4,0.65));rim.rotation.y=Math.PI/2;rim.position.x=13;g.add(rim);
+ const rim2=rim.clone();rim2.position.x=-13;g.add(rim2);
+ return g;
+}
+
+/* ---- CT gantry (ct1) ---- */
+MODELS.gantry=function(THREE,stage,S){
+ const h=H(THREE);h.THREE=THREE;
+ const g=gantryRing(h);stage.add(g);
+ const das=h.box(10,12,8,h.M(0x0ea5e9,0.4,0.3),'das');das.position.set(16,44,0);g.add(das);
+ const gan=new THREE.Group();stage.add(gan);
+ const tube=h.box(10,14,10,h.M(0x334155,0.35,0.7),'src');tube.position.set(0,36,0);gan.add(tube);
+ const coll=h.cyl(2.2,2.8,4,h.M(0x94a3b8,0.4,0.6));coll.position.set(0,27.5,0);gan.add(coll);
+ const beam=h.cyl(1.2,30,58,h.M(0xf59e0b,0.9,0,{transparent:true,opacity:0.16,side:THREE.DoubleSide,depthWrite:false}),'beam',4,true);
+ beam.rotation.y=Math.PI/4;beam.scale.z=0.12;beam.position.set(0,-1,0);beam.castShadow=false;gan.add(beam);
+ const detM=h.M(0x22c55e,0.4,0.35);
+ for(let a=-42;a<=42;a+=7){const r=a*Math.PI/180;
+  const d=h.box(6,3,5,detM,'det');d.position.set(0,-36*Math.cos(r),36*Math.sin(r));d.rotation.x=-r;gan.add(d)}
+ const tbl=patientTable(h);stage.add(tbl);
+ S.table=15;
+ return {dist:235,playLabel:'لفّ الجانتري',rotY:-0.5,
+  sliders:[{k:'table',label:'الترابيزة',value:15}],
+  parts:{src:'X-ray source · مصدر الأشعة',det:'Detector array · مجموعة الكواشف',beam:'Fan beam · الحزمة المروحية',das:'DAS · نظام تجميع البيانات',tbl:'Patient table · ترابيزة المريض',pat:'مريض (مجسم توضيحي)'},
+  tick:(t,pl,st)=>{if(pl)gan.rotation.x+=0.9*0.016;tbl.position.x=55-st.table*1.1}};
+};
+
+/* ---- CT generations (ct2) ---- */
+MODELS.generations=function(THREE,stage,S){
+ const h=H(THREE);h.THREE=THREE;
+ const g=gantryRing(h);stage.add(g);
+ const gan=new THREE.Group();stage.add(gan);
+ const staticDet=new THREE.Group();stage.add(staticDet);
+ const tube=h.box(10,14,10,h.M(0x334155,0.35,0.7),'src');tube.position.set(0,36,0);gan.add(tube);
+ let beam=null,dets=[];
+ function rebuild(gen){
+  if(beam){gan.remove(beam);beam=null}
+  dets.forEach(d=>d.parent.remove(d));dets=[];
+  staticDet.clear();
+  if(gen===1){
+   beam=h.box(2,58,2,h.M(0xf59e0b,0.9,0,{transparent:true,opacity:0.35,depthWrite:false}),'beam');beam.position.y=-1;beam.castShadow=false;gan.add(beam);
+   const d=h.box(6,4,6,h.M(0x22c55e,0.4,0.35),'det');d.position.set(0,-36,0);gan.add(d);dets.push(d);
+  }else if(gen===2){
+   beam=h.cyl(1.2,16,58,h.M(0xf59e0b,0.9,0,{transparent:true,opacity:0.2,side:THREE.DoubleSide,depthWrite:false}),'beam',4,true);
+   beam.rotation.y=Math.PI/4;beam.scale.z=0.35;beam.position.y=-1;beam.castShadow=false;gan.add(beam);
+   const detM=h.M(0x22c55e,0.4,0.35);
+   for(let i=-4;i<=4;i++){const d=h.box(4,3,5,detM,'det');d.position.set(0,-36,i*5);gan.add(d);dets.push(d)}
+  }else if(gen===3){
+   beam=h.cyl(1.2,30,58,h.M(0xf59e0b,0.9,0,{transparent:true,opacity:0.16,side:THREE.DoubleSide,depthWrite:false}),'beam',4,true);
+   beam.rotation.y=Math.PI/4;beam.scale.z=0.12;beam.position.y=-1;beam.castShadow=false;gan.add(beam);
+   const detM=h.M(0x22c55e,0.4,0.35);
+   for(let a=-42;a<=42;a+=7){const r=a*Math.PI/180;const d=h.box(6,3,5,detM,'det');d.position.set(0,-36*Math.cos(r),36*Math.sin(r));d.rotation.x=-r;gan.add(d);dets.push(d)}
+  }else{
+   beam=h.cyl(1.2,26,58,h.M(0xf59e0b,0.9,0,{transparent:true,opacity:0.18,side:THREE.DoubleSide,depthWrite:false}),'beam',4,true);
+   beam.rotation.y=Math.PI/4;beam.scale.z=0.18;beam.position.y=-1;beam.castShadow=false;gan.add(beam);
+   const detM=h.M(0x0ea5e9,0.4,0.35);
+   for(let a=0;a<360;a+=8){const r=a*Math.PI/180;const d=h.box(5,3,4,detM,'det');d.position.set(0,44*Math.cos(r),44*Math.sin(r));d.rotation.x=-r;staticDet.add(d);dets.push(d)}
+  }
+ }
+ S.gen=3;rebuild(3);
+ return {dist:245,playLabel:'شغّل المسح',rotY:-0.5,
+  choices:[{k:'gen',options:[{v:1,t:'الجيل 1'},{v:2,t:'الجيل 2'},{v:3,t:'الجيل 3'},{v:4,t:'الجيل 4'}]}],
+  parts:{src:'X-ray tube · أنبوبة الأشعة',beam:'X-ray beam · حزمة الأشعة',det:'Detectors · الكواشف'},
+  tick:(t,pl,st)=>{if(st.gen!==S._built){S._built=st.gen;rebuild(+st.gen)}
+   if(pl){gan.rotation.x+=0.016*(st.gen==1?0.4:0.9);
+    if(st.gen==1||st.gen==2)gan.position.z=Math.sin(t*0.7)*14;else gan.position.z=0}
+   else gan.position.z*=0.9}};
+};
+
+/* ---- axial vs helical CT (ct11) ---- */
+MODELS.axhel=function(THREE,stage,S){
+ const h=H(THREE);h.THREE=THREE;
+ const g=gantryRing(h);stage.add(g);
+ const gan=new THREE.Group();stage.add(gan);
+ const tube=h.box(10,14,10,h.M(0x334155,0.35,0.7),'src');tube.position.set(0,36,0);gan.add(tube);
+ const beam=h.cyl(1.2,30,58,h.M(0xf59e0b,0.9,0,{transparent:true,opacity:0.16,side:THREE.DoubleSide,depthWrite:false}),'beam',4,true);
+ beam.rotation.y=Math.PI/4;beam.scale.z=0.12;beam.position.y=-1;beam.castShadow=false;gan.add(beam);
+ const detM=h.M(0x22c55e,0.4,0.35);
+ for(let a=-42;a<=42;a+=7){const r=a*Math.PI/180;const d=h.box(6,3,5,detM,'det');d.position.set(0,-36*Math.cos(r),36*Math.sin(r));d.rotation.x=-r;gan.add(d)}
+ const tbl=patientTable(h);stage.add(tbl);
+ /* helix ribbon */
+ const pts=[];for(let i=0;i<=200;i++){const a=i/200*Math.PI*8,x=-50+i/200*100;pts.push(new THREE.Vector3(x,20*Math.sin(a),20*Math.cos(a)))}
+ const curve=new THREE.CatmullRomCurve3(pts);
+ const helix=new THREE.Mesh(new THREE.TubeGeometry(curve,200,1.1,6),h.M(0xa855f7,0.5,0.1,{transparent:true,opacity:0.75}));
+ helix.name='helix';helix.visible=false;helix.castShadow=false;stage.add(helix);
+ let slide=0,lastT=0;
+ return {dist:245,playLabel:'شغّل المسح',rotY:-0.5,
+  choices:[{k:'mode',options:[{v:'ax',t:'عادي Axial'},{v:'hx',t:'حلزوني Helical'}]}],
+  parts:{src:'X-ray tube · أنبوبة الأشعة',det:'Detector array · مجموعة الكواشف',beam:'Fan beam · الحزمة المروحية',tbl:'Patient table · الترابيزة',pat:'مريض (مجسم توضيحي)',helix:'Helix of image data · مسار البيانات الحلزوني'},
+  tick:(t,pl,st)=>{const dt=Math.min(t-lastT,0.05);lastT=t;
+   helix.visible=st.mode==='hx';
+   if(pl){gan.rotation.x+=0.9*dt;
+    if(st.mode==='hx'){slide=(slide+dt*10)%110}
+    else{slide=Math.floor(t/2.5)%3*28}}
+   tbl.position.x=55-slide}};
+};
+
+/* ---- atom (np1) ---- */
+MODELS.atom=function(THREE,stage,S){
+ const h=H(THREE);h.THREE=THREE;
+ const nuc=new THREE.Group();stage.add(nuc);
+ const pM=h.M(0xef4444,0.45,0.15),nM=h.M(0x94a3b8,0.55,0.1);
+ const offs=[[0,0,0],[5,2,1],[-5,-1,2],[2,-4,-3],[-2,5,-3],[4,4,4],[-4,-4,1],[1,-1,6],[-1,3,-6],[6,-2,-2],[-6,2,3],[3,6,0],[-3,-6,-2]];
+ offs.forEach((o,i)=>{const p=h.sph(3.4,i%2?nM:pM,i%2?'neutron':'proton');p.position.set(o[0],o[1],o[2]);nuc.add(p)});
+ const shells=[];
+ [22,34,46].forEach((r,si)=>{
+  const ring=h.tor(r,0.35,h.M(0x7c3aed,0.5,0.2,{transparent:true,opacity:0.5}),'shell');ring.castShadow=false;
+  ring.rotation.x=Math.PI/2+(si-1)*0.35;stage.add(ring);
+  const n=si+2;
+  for(let i=0;i<n;i++){const e=h.sph(2.4,h.M(0x38bdf8,0.3,0.4,{emissive:0x0c4a6e,emissiveIntensity:0.5}),'electron',14,10);
+   e.castShadow=false;stage.add(e);shells.push({e,r,a:i/n*Math.PI*2,sp:0.5+si*0.18,tilt:(si-1)*0.35})}
+ });
+ return {dist:150,playLabel:'حرّك الإلكترونات',rotY:-0.4,lookY:0,camH:0.22,floorY:-60,
+  parts:{proton:'Proton (+) · بروتون',neutron:'Neutron · نيوترون',electron:'Electron (−) · إلكترون',shell:'Electron shell · مستوى طاقة'},
+  tick:(t,pl,st)=>{shells.forEach(s=>{const a=s.a+(pl?t*s.sp:0);
+   const y=Math.sin(s.tilt)*Math.sin(a)*s.r;
+   s.e.position.set(Math.cos(a)*s.r,y,Math.sin(a)*s.r*Math.cos(s.tilt))});
+   if(pl)nuc.rotation.y+=0.004}};
+};
+
+/* ---- radioactive decay (np2) ---- */
+MODELS.decay=function(THREE,stage,S){
+ const h=H(THREE);h.THREE=THREE;
+ const nuc=new THREE.Group();stage.add(nuc);
+ let nucKids=[];
+ function buildNuc(n){nucKids.forEach(k=>nuc.remove(k));nucKids=[];
+  for(let i=0;i<n;i++){const a=i*2.399,b=(i%3-1)*2.4;
+   const p=h.sph(3.2,i%2?h.M(0x94a3b8,0.55,0.1):h.M(0xef4444,0.45,0.15),i%2?'neutron':'proton');
+   p.position.set(Math.cos(a)*((i%4)*2.4),b,Math.sin(a)*((i%4)*2.4));nuc.add(p);nucKids.push(p)}}
+ buildNuc(12);
+ const part=h.sph(2.2,h.M(0xfacc15,0.3,0.3,{emissive:0xa16207,emissiveIntensity:0.7}),'',14,10);part.visible=false;part.castShadow=false;stage.add(part);
+ const wave=h.tor(3,0.5,h.M(0xfacc15,0.5,0.2,{transparent:true,opacity:0.8,depthWrite:false}),'',10,40);wave.visible=false;wave.castShadow=false;stage.add(wave);
+ let et=-1;
+ const info={a:'α: نواة هيليوم (2p+2n) بتطلع · A تنقص 4 و Z تنقص 2',
+  bm:'β−: نيوترون يتحول بروتون + إلكترون · A ثابت، Z تزيد 1',
+  bp:'β+: بروتون يتحول نيوترون + بوزيترون · A ثابت، Z تنقص 1',
+  gm:'γ: فوتون طاقة من النواة · A و Z زي ما هما'};
+ return {dist:150,playLabel:'أطلق الاضمحلال',rotY:-0.4,lookY:0,camH:0.22,floorY:-60,
+  choices:[{k:'dm',options:[{v:'a',t:'α ألفا'},{v:'bm',t:'β− بيتا'},{v:'bp',t:'β+ بيتا'},{v:'gm',t:'γ جاما'}]}],
+  parts:{proton:'Proton · بروتون',neutron:'Neutron · نيوترون'},
+  tick:(t,pl,st)=>{
+   if(pl&&et<0){et=0;const tg=document.getElementById('p3tag');if(tg){tg.textContent=info[st.dm]||'';tg.style.display='block';clearTimeout(window.__dect);window.__dect=setTimeout(()=>{const x=document.getElementById('p3tag');if(x)x.style.display='none'},2600)}}
+   if(!pl){et=-1;part.visible=false;wave.visible=false;return}
+   et+=0.016;
+   const dur=st.dm==='gm'?1.6:2.2;
+   if(et>dur){et=0;buildNuc(st.dm==='a'?10:12)}
+   if(st.dm==='gm'){part.visible=false;wave.visible=true;
+    const r=3+et/dur*70;wave.scale.set(r/3,r/3,r/3);wave.material.opacity=0.8*(1-et/dur);wave.rotation.x=Math.PI/2}
+   else{wave.visible=false;part.visible=true;
+    const d=et/dur*80,a=st.dm==='bm'?0.5:st.dm==='bp'?-0.5:0.15;
+    part.position.set(Math.cos(a)*d,Math.sin(a)*d*0.4,Math.sin(a)*d*0.6);
+    part.scale.setScalar(st.dm==='a'?2.2:1)}}};
+};
+
+/* ---- cyclotron (np6) ---- */
+MODELS.cyclotron=function(THREE,stage,S){
+ const h=H(THREE);h.THREE=THREE;
+ const poleT=h.cyl(52,52,8,h.M(0x64748b,0.4,0.6),'magnet');poleT.position.y=24;stage.add(poleT);
+ const poleB=poleT.clone();poleB.position.y=-14;stage.add(poleB);
+ const deeM=h.M(0xd97706,0.35,0.75,{side:THREE.DoubleSide});
+ const d1=h.cyl(40,40,8,h.M(0xd97706,0.35,0.75),'dee',40,false);
+ const half=new THREE.CylinderGeometry(40,40,8,40,1,false,0,Math.PI);
+ const dee1=new THREE.Mesh(half,deeM);dee1.name='dee';dee1.castShadow=true;dee1.position.x=3;stage.add(dee1);
+ const dee2=new THREE.Mesh(new THREE.CylinderGeometry(40,40,8,40,1,false,Math.PI,Math.PI),deeM);dee2.name='dee';dee2.castShadow=true;dee2.position.x=-3;stage.add(dee2);
+ const src=h.sph(3,h.M(0xef4444,0.4,0.3,{emissive:0x7f1d1d,emissiveIntensity:0.5}),'src');stage.add(src);
+ const target=h.box(8,8,4,h.M(0x0ea5e9,0.4,0.4),'target');target.position.set(46,0,0);stage.add(target);
+ const pts=[];for(let i=0;i<=160;i++){const a=i/12,r=2+i/160*40;pts.push(new THREE.Vector3(Math.cos(a)*r,0,Math.sin(a)*r))}
+ const sp=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),160,0.5,5),h.M(0xa855f7,0.5,0.2,{transparent:true,opacity:0.7}));
+ sp.castShadow=false;stage.add(sp);
+ const prt=h.sph(1.6,h.M(0xfacc15,0.3,0.4,{emissive:0xa16207,emissiveIntensity:0.8}),'particle',12,8);prt.castShadow=false;stage.add(prt);
+ return {dist:205,playLabel:'شغّل السيكلوترون',rotY:-0.6,lookY:2,camH:0.5,floorY:-24,
+  parts:{dee:'Dees · قطرا الـ D (مجال كهربائي متردد)',magnet:'Magnet poles · قطبي المغناطيس',src:'Ion source · مصدر الأيونات',target:'Target · الهدف',particle:'Charged particle · جسيم مشحون'},
+  tick:(t,pl,st)=>{if(!pl){prt.position.set(0,0,0);return}
+   const ph=(t*0.35)%1;const a=ph*13.3,r=2+ph*40;
+   prt.position.set(Math.cos(a)*r,0,Math.sin(a)*r)}};
+};
+
+/* ---- gamma camera (np8) ---- */
+MODELS.gammacam=function(THREE,stage,S){
+ const h=H(THREE);h.THREE=THREE;
+ const tbl=patientTable(h);stage.add(tbl);
+ const head=new THREE.Group();head.position.y=26;stage.add(head);
+ const housing=h.cyl(30,30,22,h.M(0x5b6b84,0.35,0.6),'',44,true);housing.material.side=THREE.DoubleSide;head.add(housing);
+ const coll=h.cyl(26,26,4,h.M(0x52525b,0.5,0.7),'coll');coll.position.y=-9;head.add(coll);
+ for(let i=0;i<3;i++){const holeRing=h.tor(8+i*7,0.4,h.M(0x27272a,0.6,0.5),'',8,24);holeRing.rotation.x=Math.PI/2;holeRing.position.y=-9;holeRing.castShadow=false;head.add(holeRing)}
+ const crys=h.cyl(26,26,3,h.M(0xfde68a,0.2,0.1,{transparent:true,opacity:0.75,emissive:0xf59e0b,emissiveIntensity:0.15}),'crystal');crys.position.y=-4.5;head.add(crys);
+ const pmM=h.M(0x38bdf8,0.3,0.5);
+ let k=0;
+ for(let ring=0;ring<4;ring++){const n=ring===0?1:ring*6;
+  for(let i=0;i<n;i++){const a=i/n*Math.PI*2,r=ring*6;
+   const p=h.cyl(2.6,2.6,7,pmM,'pmt',12);p.position.set(Math.cos(a)*r,3,Math.sin(a)*r);head.add(p);k++}}
+ const circ=h.box(34,10,10,h.M(0x334155,0.4,0.5),'circuit');circ.position.y=16;head.add(circ);
+ const gamma=h.sph(1.8,h.M(0xfacc15,0.3,0.4,{emissive:0xa16207,emissiveIntensity:0.9}),'gamma',12,8);gamma.castShadow=false;stage.add(gamma);
+ const flash=h.sph(4,h.M(0xfef3c7,0.3,0.1,{transparent:true,opacity:0.0,emissive:0xf59e0b,emissiveIntensity:0.8}),'',14,10);flash.castShadow=false;flash.position.y=21;head.add(flash);
+ let et=Math.random();
+ return {dist:210,playLabel:'شغّل الكاميرا',rotY:-0.55,lookY:5,
+  parts:{coll:'Collimator · المجمّع (رصاص بثقوب متوازية)',crystal:'NaI(Tl) crystal · بلورة الوميض',pmt:'PM tubes · أنابيب مضاعف الضوء (37-91)',circuit:'Position circuit · دائرة تحديد الموضع',tbl:'Patient · المريض',gamma:'Gamma photon · فوتون جاما'},
+  tick:(t,pl,st)=>{if(!pl){gamma.visible=false;flash.material.opacity=0;return}
+   et+=0.016;const dur=1.8,ph=et%dur;
+   gamma.visible=true;
+   gamma.position.set(4,20+ -4 -(ph*38),0);
+   gamma.position.y=18-ph*38;
+   flash.material.opacity=ph>0.9?(ph-0.9)*8:0;
+   flash.scale.setScalar(1+ph*0.5)}};
+};
+
+/* ---- SPECT (np9) ---- */
+MODELS.spect=function(THREE,stage,S){
+ const h=H(THREE);h.THREE=THREE;
+ const tbl=patientTable(h);stage.add(tbl);
+ const ringG=new THREE.Group();stage.add(ringG);
+ const heads=[];
+ function rebuild(n){
+  heads.forEach(hd=>ringG.remove(hd.g));heads.length=0;
+  for(let i=0;i<n;i++){
+   const g=new THREE.Group();const a=i*(Math.PI*2/n);
+   const coll=h.cyl(24,24,3,h.M(0x52525b,0.5,0.7),'coll');coll.position.y=-6;g.add(coll);
+   const crys=h.cyl(24,24,2.5,h.M(0xfde68a,0.2,0.1,{transparent:true,opacity:0.75}),'crystal');crys.position.y=-3;g.add(crys);
+   const body=h.cyl(26,26,10,h.M(0x5b6b84,0.35,0.6),'head');body.position.y=4;g.add(body);
+   g.position.set(0,0,0);
+   const pivot=new THREE.Group();pivot.add(g);
+   g.position.set(Math.cos(a)*0, 26, Math.sin(a)*0);
+   pivot.rotation.x=a;
+   g.position.set(0,26,0);
+   g.rotation.x=0;
+   ringG.add(pivot);heads.push({g,pivot});
+  }
+ }
+ rebuild(1);let built=1;
+ return {dist:235,playLabel:'لفّ الكاميرا',rotY:-0.5,
+  choices:[{k:'heads',options:[{v:1,t:'رأس واحدة'},{v:2,t:'رأسين 180°'},{v:3,t:'تلاتة 120°'}]}],
+  parts:{coll:'Collimator · المجمّع',crystal:'NaI(Tl) crystal · البلورة',head:'Camera head · رأس الكاميرا',tbl:'Patient table · الترابيزة',pat:'مريض (مجسم توضيحي)'},
+  tick:(t,pl,st)=>{if(+st.heads!==built){built=+st.heads;rebuild(built)}
+   if(pl)ringG.rotation.x+=0.45*0.016}};
+};
+
+/* ---- PET (np10) ---- */
+MODELS.pet=function(THREE,stage,S){
+ const h=H(THREE);h.THREE=THREE;
+ const tbl=patientTable(h);stage.add(tbl);
+ const ringM=h.M(0x0ea5e9,0.35,0.45);
+ const dets=[];
+ for(let a=0;a<360;a+=10){const r=a*Math.PI/180;
+  const d=h.box(7,8,5,ringM,'det');d.position.set(0,42*Math.cos(r),42*Math.sin(r));d.rotation.x=-r;stage.add(d);dets.push(d)}
+ const p1=h.sph(1.6,h.M(0xfacc15,0.3,0.4,{emissive:0xa16207,emissiveIntensity:0.9}),'photon',12,8);p1.castShadow=false;p1.visible=false;stage.add(p1);
+ const p2=p1.clone();stage.add(p2);
+ const flash=h.sph(3,h.M(0xfef3c7,0.3,0.1,{transparent:true,opacity:0,emissive:0xf59e0b,emissiveIntensity:1}),'annih',14,10);flash.castShadow=false;stage.add(flash);
+ let et=0.6,ang=0.7;
+ return {dist:225,playLabel:'شغّل الـ PET',rotY:-0.5,
+  parts:{det:'Detector ring · حلقة الكواشف (وميض + PMT)',photon:'511 keV photons · فوتونان 511 ك.إ.ف متعاكسان 180°',annih:'Annihilation point · نقطة الفناء',tbl:'Patient table · الترابيزة',pat:'مريض — FDG متجمع في الأنسجة'},
+  tick:(t,pl,st)=>{if(!pl){p1.visible=p2.visible=false;flash.material.opacity=0;return}
+   et+=0.016;const dur=2.0,ph=et%dur;
+   if(ph<0.016){ang=Math.random()*Math.PI}
+   const d=ph/dur*42;
+   p1.visible=p2.visible=true;
+   flash.material.opacity=Math.max(0,0.9-ph*3);
+   const cx=0,cy=-2,cz=0;
+   p1.position.set(cx,cy+Math.cos(ang)*d,cz+Math.sin(ang)*d);
+   p2.position.set(cx,cy-Math.cos(ang)*d,cz-Math.sin(ang)*d);
+   flash.position.set(cx,cy,cz);
+   if(ph>0.95){const hitA=Math.round((ang)/ (Math.PI*2) *36)%36;/* detectors flash not tracked individually */}}};
+};
+
+/* ---- cell (bio2) ---- */
+MODELS.cell=function(THREE,stage,S){
+ const h=H(THREE);h.THREE=THREE;
+ const memb=h.mk(new THREE.SphereGeometry(46,40,28,0,Math.PI*1.55),h.M(0xf0abfc,0.35,0.05,{transparent:true,opacity:0.28,side:THREE.DoubleSide}),'membrane');
+ memb.castShadow=false;stage.add(memb);
+ const nuc=h.sph(17,h.M(0xc4b5fd,0.4,0.1,{transparent:true,opacity:0.85}),'nucleus');nuc.position.set(-6,4,0);stage.add(nuc);
+ const nucl=h.sph(6,h.M(0x7c3aed,0.4,0.2),'nucleolus');nucl.position.set(-6,4,0);stage.add(nucl);
+ const chrM=h.M(0x8b5cf6,0.6,0.05);
+ for(let i=0;i<7;i++){const c=h.sph(2.2,chrM,'chromatin',10,8);const a=i*0.9;
+  c.position.set(-6+Math.cos(a)*9,4+Math.sin(a*1.3)*8,Math.sin(a)*7);c.castShadow=false;stage.add(c)}
+ const mitoM=h.M(0xfbbf24,0.5,0.15);
+ [[20,10,10,0.5],[24,-8,-6,1.2],[10,-16,8,2.1],[-22,-12,6,0.9]].forEach(o=>{
+  const m=h.mk(new THREE.CapsuleGeometry(3.4,7,6,12),mitoM,'mito');m.position.set(o[0],o[1],o[2]);m.rotation.z=o[3];stage.add(m)});
+ const ribM=h.M(0x34d399,0.5,0.1);
+ for(let i=0;i<14;i++){const r=h.sph(1.2,ribM,'ribo',8,6);const a=i*1.7;
+  r.position.set(8+Math.cos(a)*16,-6+Math.sin(a*2.1)*12,Math.sin(a)*14);r.castShadow=false;stage.add(r)}
+ const er=new THREE.Group();
+ for(let i=0;i<4;i++){const f=h.tor(12+i*3.2,0.9,h.M(0xfda4af,0.55,0.05),'er',10,32);
+  f.rotation.x=Math.PI/2;f.position.set(14,-2-i*2.2,-14);f.castShadow=false;er.add(f)}
+ stage.add(er);
+ const golgi=new THREE.Group();
+ for(let i=0;i<4;i++){const d=h.cyl(8-i*1.2,8-i*1.2,1.6,h.M(0x67e8f9,0.5,0.1),'golgi',20);d.position.set(16,10+i*2.4,12);d.castShadow=false;golgi.add(d)}
+ stage.add(golgi);
+ const lysM=h.M(0xf87171,0.45,0.1);
+ [[-14,-16,10],[28,2,-12],[0,18,-16]].forEach(o=>{const l=h.sph(3,lysM,'lyso',14,10);l.position.set(o[0],o[1],o[2]);stage.add(l)});
+ const vac=h.sph(9,h.M(0xbfdbfe,0.3,0.05,{transparent:true,opacity:0.5}),'vacuole',18,14);vac.position.set(-24,10,-10);vac.castShadow=false;stage.add(vac);
+ return {dist:170,playLabel:'لفّ الخلية',rotY:0.35,lookY:0,camH:0.25,floorY:-56,
+  parts:{membrane:'Plasma membrane · الغشاء البلازمي (نفاذية اختيارية)',nucleus:'Nucleus · النواة — أكبر عضية ومركز التحكم',nucleolus:'Nucleolus · النوية — هنا تُصنع الريبوسومات',chromatin:'Chromatin (DNA) · الكروماتين',mito:'Mitochondria · الميتوكوندريا — محطة الطاقة ATP',ribo:'Ribosomes · الريبوسومات — مصانع البروتين',er:'Rough ER · الشبكة الإندوبلازمية الخشنة',golgi:'Golgi apparatus · جهاز جولجي — فرز البروتينات',lyso:'Lysosomes · الجسيمات الحالة — إنزيمات هاضمة',vacuole:'Vacuole · فجوة — تخزين'},
+  tick:(t,pl,st)=>{if(pl)stage.rotation.y+=0.004}};
+};
+
+/* ---- DNA (bio4) ---- */
+MODELS.dna=function(THREE,stage,S){
+ const h=H(THREE);h.THREE=THREE;
+ const dna=new THREE.Group();stage.add(dna);
+ const N=22,R=13,HH=64;
+ const mA=h.M(0x22c55e,0.4,0.2),mT=h.M(0xfacc15,0.4,0.2),mC=h.M(0x38bdf8,0.4,0.2),mG=h.M(0xf472b6,0.4,0.2);
+ const bbM=h.M(0xe2e8f0,0.45,0.25);
+ const p1=[],p2=[];
+ for(let i=0;i<=N*8;i++){const u=i/8,a=u/N*Math.PI*2.2,y=-HH/2+u/N*HH;
+  p1.push(new THREE.Vector3(Math.cos(a)*R,y,Math.sin(a)*R));
+  p2.push(new THREE.Vector3(Math.cos(a+Math.PI)*R,y,Math.sin(a+Math.PI)*R))}
+ const t1=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p1),160,1.5,8),bbM);t1.name='backbone';dna.add(t1);
+ const t2=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(p2),160,1.5,8),bbM);t2.name='backbone';dna.add(t2);
+ for(let i=0;i<N;i++){const a=i/N*Math.PI*2.2,y=-HH/2+i/N*HH;
+  const pair=(i%4<2)?[mA,mT,'at']: [mC,mG,'cg'];
+  const x1=Math.cos(a)*R,z1=Math.sin(a)*R,x2=Math.cos(a+Math.PI)*R,z2=Math.sin(a+Math.PI)*R;
+  const h1=h.box(Math.abs(x1-x2)/2+0.1,1.4,1.4,pair[0],pair[1]===mT?'at':'cg');
+  h1.position.set((x1+x2)/4+ (x1)/4 - x1/4 + (x1+x2)*0 ,y,(z1+z2)/4+(z1)/4-z1/4);
+  h1.position.set((x1+x2)/4,y,(z1+z2)/4);h1.scale.x=1;
+  const h2=h.box(Math.abs(x1-x2)/2+0.1,1.4,1.4,pair[1],pair[1]===mT?'at':'cg');
+  h2.position.set((x1+x2)*3/4,y,(z1+z2)*3/4);
+  h1.lookAt(0,y,0);h2.lookAt(0,y,0);
+  h1.scale.x=Math.hypot(x1-x2,z1-z2)/2/(Math.abs(x1-x2)/2+0.1);
+  h2.scale.x=h1.scale.x;
+  dna.add(h1);dna.add(h2)}
+ return {dist:150,playLabel:'لفّ الـ DNA',rotY:-0.3,lookY:0,camH:0.2,floorY:-HH/2-14,
+  parts:{backbone:'Sugar-phosphate backbone · العمود سكر-فوسفات',at:'A–T · أدنين-ثايمين (رابطتان هيدروجينيتان)',cg:'C–G · سيتوسين-جوانين (3 روابط هيدروجينية)'},
+  tick:(t,pl,st)=>{if(pl)dna.rotation.y+=0.35*0.016}};
+};
+
+/* ---- LET tracks (bio9) ---- */
+MODELS.let=function(THREE,stage,S){
+ const h=H(THREE);h.THREE=THREE;
+ const tissue=h.box(150,26,60,h.M(0xfce7f3,0.7,0,{transparent:true,opacity:0.25}),'tissue');tissue.position.y=0;tissue.castShadow=false;stage.add(tissue);
+ const trkLo=h.cyl(1.2,1.2,120,h.M(0x38bdf8,0.5,0.3,{transparent:true,opacity:0.5}),'',12);trkLo.rotation.z=Math.PI/2;trkLo.position.set(0,8,0);trkLo.castShadow=false;stage.add(trkLo);
+ const trkHi=h.cyl(2.2,2.2,60,h.M(0xef4444,0.5,0.3,{transparent:true,opacity:0.55}),'',12);trkHi.rotation.z=Math.PI/2;trkHi.position.set(-45,-9,0);trkHi.castShadow=false;stage.add(trkHi);
+ const ionM=h.M(0xfacc15,0.4,0.3,{emissive:0xa16207,emissiveIntensity:0.6});
+ const ions=[];
+ for(let i=0;i<9;i++){const d=h.sph(1.3,ionM,'ionLo',10,8);d.position.set(-55+i*13.5,8+((i*37)%5-2),((i*53)%7-3));d.castShadow=false;stage.add(d);ions.push(d)}
+ for(let i=0;i<40;i++){const d=h.sph(1.15,ionM,'ionHi',8,6);d.position.set(-72+i*1.4,-9+((i*29)%7-3),((i*41)%9-4));d.castShadow=false;stage.add(d);ions.push(d)}
+ const prt=h.sph(2.4,h.M(0xfef3c7,0.3,0.5,{emissive:0xf59e0b,emissiveIntensity:0.9}),'',12,8);prt.castShadow=false;stage.add(prt);
+ return {dist:200,playLabel:'حرّك الجسيمات',rotY:-0.25,lookY:0,camH:0.35,floorY:-26,
+  parts:{tissue:'Tissue medium · وسط نسيجي',ionLo:'Low-LET track · مسار منخفض الـ LET — تأين متباعد (X و γ)',ionHi:'High-LET track · مسار مرتفع الـ LET — تأين كثيف وقصير (ألفا)'},
+  tick:(t,pl,st)=>{if(!pl){prt.visible=false;return}
+   prt.visible=true;const ph=(t*0.4)%1;
+   if(Math.floor(t*0.4)%2===0){prt.position.set(-70+ph*140,8,0);prt.scale.setScalar(1)}
+   else{prt.position.set(-75+ph*60,-9,0);prt.scale.setScalar(1.8)}}};
+};
+
+/* ---- film layers (photo2) ---- */
+MODELS.film=function(THREE,stage,S){
+ const h=H(THREE);h.THREE=THREE;
+ const grp=new THREE.Group();stage.add(grp);
+ const W=110,H=64;
+ const layers=[
+  {y:0,th:3.2,m:h.M(0x7dd3fc,0.5,0.1,{transparent:true,opacity:0.9}),n:'base'},
+  {y:6,th:0.8,m:h.M(0xd6d3d1,0.5,0.2),n:'subbing'},
+  {y:9,th:2.6,m:h.M(0x44403c,0.55,0.35),n:'emul1'},
+  {y:13,th:2.6,m:h.M(0x44403c,0.55,0.35),n:'emul2'},
+  {y:17,th:1.2,m:h.M(0xe7e5e4,0.4,0.1,{transparent:true,opacity:0.7}),n:'coat'}];
+ const bx=[];
+ layers.forEach(L=>{const b=h.box(W,L.th,H,L.m,L.n);b.position.y=L.y;b.userData.baseY=L.y;grp.add(b);bx.push(b)});
+ const grainsM=h.M(0xfef08a,0.3,0.4,{emissive:0xca8a04,emissiveIntensity:0.5});
+ for(let i=0;i<10;i++){const g=h.sph(0.9,grainsM,'grain',8,6);g.position.set(-40+(i*79)%80,9+((i*13)%2)*4,-22+(i*37)%44);g.castShadow=false;grp.add(g)}
+ return {dist:190,playLabel:'شغّل الليزر',rotY:-0.45,lookY:8,
+  sliders:[{k:'spread',label:'فرّق الطبقات',value:25}],
+  parts:{base:'Base · القاعدة (بوليستر 0.2 مم)',subbing:'Subbing · الطبقة الرابطة',emul1:'Emulsion · طبقة المستحلب (بروميد فضة)',emul2:'Duplitized emulsion · المستحلب على الوجه الآخر',coat:'Supercoat · الطبقة الواقية',grain:'Silver halide grains · بلورات هاليد الفضة'},
+  tick:(t,pl,st)=>{const s2=st.spread/100;
+   bx.forEach((b,i)=>{b.position.y=b.userData.baseY*(1+s2*3.2)})}};
+};
+
+/* ---- screen (photo3) ---- */
+MODELS.screen=function(THREE,stage,S){
+ const h=H(THREE);h.THREE=THREE;
+ const grp=new THREE.Group();stage.add(grp);
+ const W=110,H=64;
+ const layers=[
+  {y:0,th:1.4,m:h.M(0xe7e5e4,0.4,0.1,{transparent:true,opacity:0.8}),n:'prot'},
+  {y:4,th:4,m:h.M(0xd9f99d,0.5,0.15),n:'phos'},
+  {y:8.5,th:1,m:h.M(0xfafafa,0.3,0.6),n:'refl'},
+  {y:12,th:3,m:h.M(0x7dd3fc,0.5,0.1,{transparent:true,opacity:0.9}),n:'base'}];
+ const bx=[];
+ layers.forEach(L=>{const b=h.box(W,L.th,H,L.m,L.n);b.position.y=L.y;b.userData.baseY=L.y;grp.add(b);bx.push(b)});
+ const dotM=h.M(0xfacc15,0.3,0.3,{emissive:0xa16207,emissiveIntensity:0.8});
+ const dots=[];
+ for(let i=0;i<26;i++){const d=h.sph(0.8,dotM,'light',8,6);d.castShadow=false;grp.add(d);dots.push(d)}
+ const xr=h.sph(1.6,h.M(0xa5b4fc,0.3,0.3,{emissive:0x6366f1,emissiveIntensity:0.8}),'xray',10,8);xr.castShadow=false;grp.add(xr);
+ return {dist:190,playLabel:'شغّل الأشعة',rotY:-0.45,lookY:6,
+  sliders:[{k:'spread',label:'فرّق الطبقات',value:25}],
+  parts:{prot:'Protective layer · الطبقة الواقية',phos:'Phosphor · طبقة الفوسفور (تنجستات الكالسيوم)',refl:'Reflective layer · الطبقة العاكسة',base:'Base · القاعدة',xray:'X-ray photon · فوتون أشعة سينية',light:'Visible light · ضوء مرئي منبعث في كل الاتجاهات'},
+  tick:(t,pl,st)=>{const s2=st.spread/100;
+   bx.forEach((b,i)=>{b.position.y=b.userData.baseY*(1+s2*3.2)});
+   if(!pl){dots.forEach(d=>d.visible=false);xr.visible=false;return}
+   xr.visible=true;
+   const ph=(t*0.5)%1;
+   xr.position.set(0,60-ph*56,0);
+   dots.forEach((d,i)=>{d.visible=ph>0.9;
+    if(d.visible){const a=i*2.4;d.position.set(Math.cos(a)*(i%7)*3,4+((i*29)%5),Math.sin(a)*(i%7)*3)}})}};
+};
+
+/* ---- processor (photo8) ---- */
+MODELS.processor=function(THREE,stage,S){
+ const h=H(THREE);h.THREE=THREE;
+ const grp=new THREE.Group();stage.add(grp);
+ const tkM=h.M(0x7d8aa0,0.45,0.5);
+ const liqM=[h.M(0x92400e,0.5,0.1,{transparent:true,opacity:0.75}),h.M(0x0e7490,0.5,0.1,{transparent:true,opacity:0.75}),h.M(0x3b82f6,0.5,0.1,{transparent:true,opacity:0.7})];
+ const names=['dev','fix','wash'];
+ const tanks=[];
+ for(let i=0;i<3;i++){const tk=h.box(34,42,26,tkM,names[i]);tk.position.set(-50+i*38,21,0);grp.add(tk);tanks.push(tk);
+  const lq=h.box(30,34,22,liqM[i],'');lq.position.set(-50+i*38,18,0);lq.castShadow=false;grp.add(lq)}
+ const dry=h.box(30,42,26,h.M(0xc2613a,0.5,0.4),'dryer');dry.position.set(64,21,0);grp.add(dry);
+ const tray=h.box(40,3,30,h.M(0x64748b,0.5,0.5),'tray');tray.position.set(-84,24,0);grp.add(tray);
+ const bin=h.box(34,20,28,h.M(0x334155,0.5,0.5),'bin');bin.position.set(88,10,0);grp.add(bin);
+ const rollM=h.M(0xd4d4d8,0.35,0.7);
+ for(let i=0;i<3;i++)for(let j=0;j<4;j++){const r=h.cyl(2.2,2.2,24,rollM,'roller',12);r.rotation.x=Math.PI/2;r.position.set(-50+i*38,34-j*8,0);r.castShadow=false;grp.add(r)}
+ const fm=h.sph(2.6,h.M(0x1c1917,0.5,0.2),'filmstrip',12,8);fm.castShadow=false;stage.add(fm);
+ const pts=[[-84,28,0],[-50,36,0],[-50,8,0],[-12,36,0],[-12,8,0],[26,36,0],[26,8,0],[64,30,0],[88,24,0]];
+ return {dist:300,playLabel:'حرّك الفيلم',rotY:-0.32,lookY:16,camH:0.32,floorY:-6,
+  parts:{dev:'Developer tank · حوض التظهير',fix:'Fixer tank · حوض التثبيت',wash:'Wash tank · حوض الغسيل',dryer:'Dryer · المجفف',tray:'Feed tray · صينية الإدخال',bin:'Receiving bin · صندوق الاستلام',roller:'Rollers · بكرات النقل',filmstrip:'Film · شريط الفيلم'},
+  tick:(t,pl,st)=>{if(!pl){fm.visible=false;return}
+   fm.visible=true;const ph=(t*0.14)%1;const seg=ph*(pts.length-1);const i=Math.min(pts.length-2,Math.floor(seg));const f=seg-i;
+   fm.position.set(pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f,0)}};
+};
+
+/* ---- film packet (tech2) ---- */
+MODELS.packet=function(THREE,stage,S){
+ const h=H(THREE);h.THREE=THREE;
+ const grp=new THREE.Group();stage.add(grp);
+ const W=100,H=70;
+ const items=[
+  {y:0,th:1.2,m:h.M(0xfde68a,0.4,0.05,{transparent:true,opacity:0.85}),n:'wrap'},
+  {y:5,th:0.8,m:h.M(0x171717,0.7,0.05),n:'paper'},
+  {y:8,th:0.6,m:h.M(0x94a3b8,0.3,0.8),n:'foil'},
+  {y:12,th:2,m:h.M(0x44403c,0.55,0.35),n:'filmin'}];
+ const bx=[];
+ items.forEach(L=>{const b=h.box(W,L.th,H,L.m,L.n);b.position.y=L.y;b.userData.baseY=L.y;grp.add(b);bx.push(b)});
+ const flap=h.box(W,1,H*0.42,items[0].m,'flap');flap.position.set(0,0,H*0.7);flap.castShadow=false;grp.add(flap);
+ const emb=h.tor(10,0.8,h.M(0x64748b,0.4,0.7),'',10,24);emb.position.set(0,8.6,0);emb.rotation.x=Math.PI/2;emb.castShadow=false;grp.add(emb);
+ return {dist:185,playLabel:'افتح الغلاف',rotY:-0.5,lookY:6,
+  sliders:[{k:'open',label:'فتح الغلاف',value:0},{k:'spread',label:'فرّق الطبقات',value:20}],
+  parts:{wrap:'Plastic wrapper · الغلاف البلاستيكي المقاوم للرطوبة',flap:'Folded flap · الطيّة المطوية',paper:'Black paper · الورق الأسود الحاجب للضوء',foil:'Lead foil · ورقة الرصاص (تمتص التشتت الراجع)',filmin:'Film · الفيلم (مستحلب على الوجهين)'},
+  tick:(t,pl,st)=>{const s2=st.spread/100;const op=st.open/100;
+   bx.forEach(b=>{b.position.y=b.userData.baseY*(1+s2*3.6)});
+   flap.position.y=items[0].y*(1+s2*3.6);
+   flap.rotation.x=-op*2.4;}};
+};
+
+/* ======================= tour + init ======================= */
 const TOUR=[
- ['📖','كتاب بيتشرح وبيورّي','صفحة الشرح فيها نص المحاضرة إنجليزي + ترجمة عربي، وتحتها مصطلحات مهمة دوس عليها تشرح نفسها.'],
- ['🧲','صفحة المجسم 3D','دوس "صفحة المجسم" يفتحلك موديل الجانتري: لفّه بصباع يمين وشمال، قرّب بإصبعين، ودوس على أي جزء يقولك اسمه. ولو لفيّت الموبايل بالعرض هتلاقي الشرح والمجسم جنب بعض زي كتاب مفتوح.'],
- ['▶','حرّك الجانتري','زرار "لفّ الجانتري" بيدوّر المصدر والكواشف زي الأشعة الحقيقية، والسلايدر بيدخّل الترابيزة جوّه الفتحة. التطبيق بيشتغل أوفلاين بعد أول فتحة.']
-];
+ {ic:'📚',h:'كتابك بقى فيه كل المواد',b:'اختار المادة من القايمة، وبعدين المحاضرة — هتتفتح كتاب: صفحة شرح من البرزنتيشن نفسه + صفحة مجسم 3D. اللي ملهوش مجسم مناسب هتلاقيه متعلّم «قريبًا».'},
+ {ic:'📖',h:'اقلب الصفحات',b:'زراير «صفحة الشرح» و«صفحة المجسم» بتقلب بينهم. لو قلبت الفون بالعرض هتشوف الصفحتين جنب بعض زي كتاب مفتوح.'},
+ {ic:'🧲',h:'إيدك على المجسم',b:'اسحب تلفّه يمين وشمال، وقرّب وبعّد بإصبعين. دوس على أي جزء يقولك اسمه. زرار التشغيل يحرّك المجسم، والسلايدرز والاختيارات بتغيّره. الجودة بتتظبط لوحدها على حسب سرعة موبايلك.'}];
 let tourI=0;
-function tourShow(){const t=TOUR[tourI];
- document.getElementById('tIc').textContent=t[0];
- document.getElementById('tH').textContent=t[1];
- document.getElementById('tP').textContent=t[2];
- document.getElementById('tD').textContent=(tourI+1)+' / '+TOUR.length;
- document.getElementById('tNext').textContent=tourI===TOUR.length-1?'يلا نبدأ':'التالي';
- document.getElementById('tourBk').classList.remove('hide')}
-function tourStep(){tourI++;if(tourI>=TOUR.length){tourEnd();return}tourShow()}
-function tourEnd(){document.getElementById('tourBk').classList.add('hide');
- try{localStorage.setItem('jbook3d.tour1','1')}catch(e){}}
-document.getElementById('tourBk').addEventListener('click',tourEnd);
-try{if(!(localStorage.getItem('jbook3d.tour1')))tourShow()}catch(e){tourShow()}
-
+function tourShow(i){
+ const bk=document.getElementById('tourBk');
+ if(i>=TOUR.length){bk.classList.add('hide');try{localStorage.setItem('jbook3d.tour2','1')}catch(e){}return}
+ tourI=i;
+ document.getElementById('tIc').textContent=TOUR[i].ic;
+ document.getElementById('tH').textContent=TOUR[i].h;
+ document.getElementById('tP').textContent=TOUR[i].b;
+ let dots='';for(let k=0;k<TOUR.length;k++)dots+='<span class="'+(k===i?'on':'')+'"></span>';
+ document.getElementById('tD').innerHTML=dots;
+ document.getElementById('tNext').textContent=i===TOUR.length-1?'يلا نبدأ':'التالي';
+ bk.classList.remove('hide');
+}
+window.tourStep=function(){tourShow(tourI+1)};
+window.tourEnd=function(){tourShow(TOUR.length)};
+try{if(!localStorage.getItem('jbook3d.tour2'))tourShow(0)}catch(e){tourShow(0)}
+window.addEventListener('resize',()=>{updateLayout()});
 updateLayout();
-
-/* ---------- SW ---------- */
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script>
-</body>
-</html>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script></body></html>
