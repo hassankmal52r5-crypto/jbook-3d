@@ -1,4 +1,4 @@
-const C='jbook3d-v4';
+const C='jbook3d-v5';
 const A=['./','index.html','content.js','manifest.webmanifest','icon.svg','three.module.min.js','three.core.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A.map(function(x){return new Request(x,{cache:"reload"})}))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
